@@ -44,7 +44,7 @@ export function CoinNoteTray({ onSelectCoinNote, selectedValue = null }) {
           backdrop-filter: blur(14px);
         }
         .tray-label {
-          font-size: 12px;
+          font-size: 15px;
           font-weight: 800;
           color: #a78bfa;
           text-transform: uppercase;
@@ -78,10 +78,10 @@ export function CoinNoteTray({ onSelectCoinNote, selectedValue = null }) {
           box-shadow: 0 0 0 3px #ffc107;
         }
         .chip-icon {
-          font-size: 20px;
+          font-size: 24px;
         }
         .chip-label {
-          font-size: 14px;
+          font-size: 17px;
           font-weight: 800;
           margin-top: 2px;
         }

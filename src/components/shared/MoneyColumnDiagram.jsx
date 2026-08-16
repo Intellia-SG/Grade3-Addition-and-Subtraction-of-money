@@ -107,7 +107,7 @@ export function MoneyColumnDiagram({
         }
 
         .header-badge {
-          font-size: 11px;
+          font-size: 14px;
           font-weight: 800;
           padding: 4px 8px;
           border-radius: 12px;
@@ -150,7 +150,7 @@ export function MoneyColumnDiagram({
           background: #ffc107;
           color: #111827;
           font-family: var(--font-display);
-          font-size: 12px;
+          font-size: 14px;
           font-weight: 800;
           padding: 2px 8px;
           border-radius: 10px;
@@ -162,7 +162,7 @@ export function MoneyColumnDiagram({
         }
 
         .borrow-hint-text {
-          font-size: 10px;
+          font-size: 12px;
           font-weight: 800;
           color: #f43f5e;
         }
@@ -177,20 +177,20 @@ export function MoneyColumnDiagram({
 
         .op-symbol {
           color: #a78bfa;
-          font-size: 24px;
+          font-size: 28px;
           font-weight: 800;
           text-align: center;
         }
 
         .dollar-cell, .cent-cell {
-          font-size: 26px;
+          font-size: 30px;
           font-weight: 800;
           color: #ffffff;
           text-align: center;
         }
 
         .dot-cell {
-          font-size: 26px;
+          font-size: 30px;
           font-weight: 800;
           color: #a78bfa;
           text-align: center;
@@ -208,12 +208,12 @@ export function MoneyColumnDiagram({
         .dollar-cell.result, .cent-cell.result {
           color: #ffc107;
           text-shadow: 0 0 14px rgba(255, 193, 7, 0.4);
-          font-size: 28px;
+          font-size: 34px;
         }
 
         .dot-cell.result {
           color: #ffc107;
-          font-size: 28px;
+          font-size: 34px;
         }
 
         .missing-question-box {
@@ -221,7 +221,7 @@ export function MoneyColumnDiagram({
           border: 2px dashed #ffc107;
           border-radius: 12px;
           color: #ffc107;
-          font-size: 24px;
+          font-size: 30px;
           font-weight: 800;
           text-align: center;
           padding: 2px;

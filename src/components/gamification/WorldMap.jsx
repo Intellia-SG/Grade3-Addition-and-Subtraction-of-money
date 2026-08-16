@@ -77,12 +77,12 @@ export function WorldMap({
           margin-bottom: 24px;
         }
         .map-header h2 {
-          font-size: 26px;
+          font-size: 30px;
           color: #f8fafc;
         }
         .map-header p {
           color: #94a3b8;
-          font-size: 15px;
+          font-size: 18px;
         }
         .city-grid {
           display: grid;
@@ -122,10 +122,10 @@ export function WorldMap({
           justify-content: space-between;
         }
         .flag {
-          font-size: 28px;
+          font-size: 32px;
         }
         .city-num {
-          font-size: 11px;
+          font-size: 13px;
           font-weight: 800;
           color: #38bdf8;
           text-transform: uppercase;
@@ -135,12 +135,12 @@ export function WorldMap({
         }
         .city-name {
           font-family: var(--font-heading);
-          font-size: 17px;
+          font-size: 20px;
           font-weight: 700;
           color: #ffffff;
         }
         .city-desc {
-          font-size: 12px;
+          font-size: 15px;
           color: #94a3b8;
         }
         .city-footer {
@@ -156,8 +156,8 @@ export function WorldMap({
           color: white;
           border: none;
           border-radius: 10px;
-          padding: 4px 10px;
-          font-size: 12px;
+          padding: 6px 12px;
+          font-size: 15px;
           font-weight: 700;
           cursor: pointer;
           display: flex;
@@ -165,7 +165,7 @@ export function WorldMap({
           gap: 4px;
         }
         .locked-indicator {
-          font-size: 11px;
+          font-size: 13px;
           color: #94a3b8;
           display: flex;
           align-items: center;

@@ -98,24 +98,24 @@ export function PiggyBank({
           gap: 2px;
         }
         .total-label {
-          font-size: 12px;
+          font-size: 15px;
           font-weight: 800;
           color: #f472b6;
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
         .total-value {
-          font-size: 38px;
+          font-size: 46px;
           font-weight: 800;
           color: #ffc107;
           text-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
         }
         .target-label {
-          font-size: 13px;
+          font-size: 16px;
           color: #34d399;
           background: rgba(16, 185, 129, 0.15);
           border: 1px solid rgba(16, 185, 129, 0.3);
-          padding: 3px 12px;
+          padding: 4px 14px;
           border-radius: 12px;
         }
         .piggy-graphic {
@@ -124,11 +124,11 @@ export function PiggyBank({
           align-items: center;
         }
         .piggy-icon {
-          font-size: 60px;
+          font-size: 70px;
           animation: float 2.5s infinite ease-in-out alternate;
         }
         .coins-inside-counter {
-          font-size: 12px;
+          font-size: 15px;
           font-weight: 700;
           color: #fbcfe8;
           margin-top: 2px;
@@ -137,10 +137,10 @@ export function PiggyBank({
           background: rgba(244, 114, 182, 0.2);
           color: #fbcfe8;
           border: 1px solid #f472b6;
-          padding: 5px 14px;
+          padding: 6px 16px;
           border-radius: 12px;
           font-weight: 700;
-          font-size: 12px;
+          font-size: 15px;
           cursor: pointer;
           transition: all 0.2s ease;
         }

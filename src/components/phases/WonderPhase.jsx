@@ -45,9 +45,9 @@ export function WonderPhase({ onNext, narrate, audioEnabled }) {
 
             <div className="box-illustration">
               <span className="text-5xl animate-bounce">👛</span>
-              <div className="flex flex-col gap-1 text-xs font-bold text-slate-200 mt-2">
-                <span className="bg-purple-900/60 border border-purple-400/30 px-3 py-1 rounded-lg">💵 $5.00 Bill</span>
-                <span className="bg-purple-900/60 border border-purple-400/30 px-3 py-1 rounded-lg">🪙 $0.40 Cents</span>
+              <div className="flex flex-col gap-1.5 text-sm font-extrabold text-white mt-2">
+                <span className="bg-purple-900/80 border border-purple-400/50 px-3.5 py-1.5 rounded-lg shadow">💵 $5.00 Bill</span>
+                <span className="bg-purple-900/80 border border-purple-400/50 px-3.5 py-1.5 rounded-lg shadow">🪙 $0.40 Cents</span>
               </div>
             </div>
 
@@ -69,9 +69,9 @@ export function WonderPhase({ onNext, narrate, audioEnabled }) {
                 <span className="text-xl text-slate-400 flex items-center">+</span>
                 <span>🧃</span>
               </div>
-              <div className="flex flex-col gap-1 text-xs font-bold text-slate-200 mt-2">
-                <span className="bg-amber-900/60 border border-amber-400/30 px-3 py-1 rounded-lg">Book: $3.75</span>
-                <span className="bg-cyan-900/60 border border-cyan-400/30 px-3 py-1 rounded-lg">Juice: $1.00</span>
+              <div className="flex flex-col gap-1.5 text-sm font-extrabold text-white mt-2">
+                <span className="bg-amber-900/80 border border-amber-400/50 px-3.5 py-1.5 rounded-lg shadow">Book: $3.75</span>
+                <span className="bg-cyan-900/80 border border-cyan-400/50 px-3.5 py-1.5 rounded-lg shadow">Juice: $1.00</span>
               </div>
             </div>
 
@@ -98,8 +98,8 @@ export function WonderPhase({ onNext, narrate, audioEnabled }) {
 
         {/* Bottom Navigation */}
         <div className="wonder-action-row">
-          <button className="btn btn-primary text-sm px-6 py-2.5 shadow-lg flex items-center gap-2" onClick={onNext}>
-            Continue to Story <ArrowRight size={16} />
+          <button className="btn btn-primary text-base font-extrabold px-8 py-3 shadow-lg flex items-center gap-2" onClick={onNext}>
+            Continue to Story <ArrowRight size={18} />
           </button>
         </div>
       </div>

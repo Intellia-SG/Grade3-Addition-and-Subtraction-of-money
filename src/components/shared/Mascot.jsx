@@ -66,8 +66,8 @@ export function Mascot({ mood = 'idle', speech = '', size = 'medium' }) {
           border-radius: 18px;
           box-shadow: 0 10px 20px rgba(0,0,0,0.15);
           font-weight: 700;
-          font-size: 15px;
-          max-width: 280px;
+          font-size: 18px;
+          max-width: 320px;
           text-align: center;
           position: relative;
           border: 2px solid #e2e8f0;

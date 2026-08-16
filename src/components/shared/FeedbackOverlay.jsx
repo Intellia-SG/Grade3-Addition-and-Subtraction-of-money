@@ -83,11 +83,11 @@ export function FeedbackOverlay({
           gap: 10px;
         }
         .feedback-title {
-          font-size: 24px;
+          font-size: 28px;
           font-weight: 800;
         }
         .feedback-subtext {
-          font-size: 15px;
+          font-size: 18px;
           opacity: 0.9;
         }
         .rewards-row {
@@ -96,7 +96,7 @@ export function FeedbackOverlay({
         }
         .reward-tag {
           font-weight: 800;
-          font-size: 14px;
+          font-size: 17px;
           padding: 4px 12px;
           border-radius: 12px;
           display: flex;

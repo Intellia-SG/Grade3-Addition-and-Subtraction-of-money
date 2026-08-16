@@ -49,7 +49,7 @@ export function Leaderboard({ currentUserXP = 0 }) {
           margin-bottom: 16px;
         }
         .lb-header h3 {
-          font-size: 18px;
+          font-size: 22px;
           font-weight: 700;
         }
         .lb-list {
@@ -64,7 +64,7 @@ export function Leaderboard({ currentUserXP = 0 }) {
           padding: 10px 14px;
           border-radius: 12px;
           background: rgba(255, 255, 255, 0.05);
-          font-size: 14px;
+          font-size: 17px;
         }
         .lb-row.user-row {
           background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.3));
@@ -76,7 +76,7 @@ export function Leaderboard({ currentUserXP = 0 }) {
           color: #fbbf24;
         }
         .user-flag {
-          font-size: 20px;
+          font-size: 24px;
         }
         .user-name {
           font-weight: 700;

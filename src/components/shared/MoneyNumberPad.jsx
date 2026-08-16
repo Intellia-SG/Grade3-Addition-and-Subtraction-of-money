@@ -65,7 +65,7 @@ export function MoneyNumberPad({ value = '', onChange, onSubmit }) {
         }
 
         .numpad-header-label {
-          font-size: 11px;
+          font-size: 14px;
           font-weight: 800;
           color: #a78bfa;
           letter-spacing: 0.08em;
@@ -86,13 +86,13 @@ export function MoneyNumberPad({ value = '', onChange, onSubmit }) {
         }
 
         .numpad-dollar-sign {
-          font-size: 28px;
+          font-size: 32px;
           font-weight: 800;
           color: #a78bfa;
         }
 
         .numpad-formatted-value {
-          font-size: 32px;
+          font-size: 38px;
           font-weight: 800;
           color: #ffc107;
           text-shadow: 0 0 15px rgba(255, 193, 7, 0.4);

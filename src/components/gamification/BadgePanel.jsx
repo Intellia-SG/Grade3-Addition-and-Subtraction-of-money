@@ -44,7 +44,7 @@ export function BadgePanel({ unlockedBadgeIds = [] }) {
           backdrop-filter: blur(14px);
         }
         .badge-panel-title {
-          font-size: 20px;
+          font-size: 24px;
           color: #ffc107;
           margin-bottom: 16px;
           display: flex;
@@ -84,19 +84,19 @@ export function BadgePanel({ unlockedBadgeIds = [] }) {
           justify-content: center;
         }
         .badge-emoji {
-          font-size: 24px;
+          font-size: 28px;
         }
         .badge-info {
           display: flex;
           flex-direction: column;
         }
         .badge-name {
-          font-size: 15px;
+          font-size: 18px;
           font-weight: 800;
           color: #ffffff;
         }
         .badge-desc {
-          font-size: 12px;
+          font-size: 15px;
           color: rgba(255, 255, 255, 0.7);
         }
       `}</style>

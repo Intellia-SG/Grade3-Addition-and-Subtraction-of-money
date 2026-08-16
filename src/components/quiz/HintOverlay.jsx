@@ -40,8 +40,8 @@ export function HintOverlay({ attemptCount = 0, hint1 = '', hint2 = '', explanat
         .hint-card {
           border-radius: 16px;
           padding: 16px 20px;
-          font-size: 15px;
-          line-height: 1.5;
+          font-size: 18px;
+          line-height: 1.55;
           animation: fadeIn 0.3s ease-out;
         }
         .hint-card.level-1 {
