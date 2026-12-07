@@ -17,6 +17,8 @@ export function SimulatePhase({
   onSelectStation,
   onCompleteStation,
   onNextPhase,
+  narrate,
+  audioEnabled,
 }) {
   const handleNextStation = () => {
     if (currentSimStation < 2) {
@@ -39,6 +41,8 @@ export function SimulatePhase({
           <PiggyBankStation
             simRound={simRound}
             onCompleteStation={() => onCompleteStation(0)}
+            narrate={narrate}
+            audioEnabled={audioEnabled}
           />
         );
       case 1:
@@ -46,6 +50,8 @@ export function SimulatePhase({
           <ShopTillStation
             simRound={simRound}
             onCompleteStation={() => onCompleteStation(1)}
+            narrate={narrate}
+            audioEnabled={audioEnabled}
           />
         );
       case 2:
@@ -53,6 +59,8 @@ export function SimulatePhase({
           <MoneySentenceStation
             simRound={simRound}
             onCompleteStation={() => onCompleteStation(2)}
+            narrate={narrate}
+            audioEnabled={audioEnabled}
           />
         );
       default:

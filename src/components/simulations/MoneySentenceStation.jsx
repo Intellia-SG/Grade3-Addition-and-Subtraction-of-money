@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MoneyNumberPad } from '../shared/MoneyNumberPad';
 import { MoneyColumnDiagram } from '../shared/MoneyColumnDiagram';
 import { formatCents } from '../../utils/money';
-import { Sparkles } from 'lucide-react';
+import { ask, cheer, encourage } from '../../utils/narration';
+import { Sparkles, Volume2, VolumeX } from 'lucide-react';
 
 const SENTENCE_PROBLEMS = [
   { amountACents: 425, amountBCents: 150, totalCents: 575, operation: 'add', missingSlot: 'total' },
@@ -10,12 +11,47 @@ const SENTENCE_PROBLEMS = [
   { amountACents: 1000, amountBCents: 640, totalCents: 360, operation: 'subtract', missingSlot: 'total' },
 ];
 
-export function MoneySentenceStation({ simRound = 0, onCompleteStation }) {
+export function MoneySentenceStation({ simRound = 0, onCompleteStation, narrate, audioEnabled }) {
   const prob = SENTENCE_PROBLEMS[simRound % SENTENCE_PROBLEMS.length];
   const [inputValue, setInputValue] = useState('');
   const [showDiagram, setShowDiagram] = useState(true);
   const [feedback, setFeedback] = useState('');
   const [shake, setShake] = useState(false);
+
+  const getPromptSegments = useCallback(() => {
+    const opWord = prob.operation === 'add' ? 'plus' : 'minus';
+    if (prob.missingSlot === 'total') {
+      return [
+        ask(
+          `Fill in the missing amount. ${formatCents(prob.amountACents)} ${opWord} ${formatCents(
+            prob.amountBCents
+          )} equals what?`
+        ),
+      ];
+    }
+    if (prob.missingSlot === 'amountB') {
+      return [
+        ask(
+          `Fill in the missing amount. ${formatCents(prob.amountACents)} ${opWord} what equals ${formatCents(
+            prob.totalCents
+          )}?`
+        ),
+      ];
+    }
+    return [
+      ask(
+        `Fill in the missing amount. What ${opWord} ${formatCents(prob.amountBCents)} equals ${formatCents(
+          prob.totalCents
+        )}?`
+      ),
+    ];
+  }, [prob]);
+
+  useEffect(() => {
+    if (audioEnabled && narrate) {
+      narrate(getPromptSegments(), audioEnabled);
+    }
+  }, [audioEnabled, narrate, simRound, getPromptSegments]);
 
   const getTargetAnswerCents = () => {
     if (prob.missingSlot === 'total') return prob.totalCents;
@@ -29,12 +65,18 @@ export function MoneySentenceStation({ simRound = 0, onCompleteStation }) {
 
     if (inputCents === target) {
       setFeedback(`Correct! Equation solved! 🎉`);
+      if (audioEnabled && narrate) {
+        narrate([cheer('Correct! Equation solved!')], audioEnabled);
+      }
       setTimeout(() => {
         onCompleteStation && onCompleteStation();
       }, 1200);
     } else {
       setShake(true);
       setFeedback(`Try again! Target is ${formatCents(target)}.`);
+      if (audioEnabled && narrate) {
+        narrate([encourage(`Try again! Target is ${formatCents(target)}.`)], audioEnabled);
+      }
       setTimeout(() => setShake(false), 400);
     }
   };
@@ -58,6 +100,15 @@ export function MoneySentenceStation({ simRound = 0, onCompleteStation }) {
             </span>
           </div>
         </div>
+
+        <button
+          type="button"
+          className="btn btn-secondary text-xs py-1.5 px-2.5 flex-shrink-0"
+          onClick={() => narrate && narrate(getPromptSegments(), true)}
+          title="Listen to equation"
+        >
+          {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        </button>
 
         <button
           className="btn btn-secondary text-xs py-1 px-3"

@@ -129,3 +129,17 @@ export function reflectCompleteNarration() {
     cheer("Lesson complete! You are a Global Money Tour Champion!"),
   ];
 }
+
+/**
+ * Formats math/money strings so TTS pronounces operators and symbols naturally.
+ */
+export function formatSpeechText(text) {
+  if (!text) return '';
+  return text
+    .replace(/\s*\+\s*/g, ' plus ')
+    .replace(/\s*[−-]\s*/g, ' minus ')
+    .replace(/\s*=\s*/g, ' equals ')
+    .replace(/(\d+)\s*¢/g, '$1 cents')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

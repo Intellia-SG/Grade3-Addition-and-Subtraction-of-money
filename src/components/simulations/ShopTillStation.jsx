@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { MoneyColumnDiagram } from '../shared/MoneyColumnDiagram';
 import { MoneyNumberPad } from '../shared/MoneyNumberPad';
 import { formatCents } from '../../utils/money';
-import { ShoppingBag, Sparkles } from 'lucide-react';
+import { instruct, ask, cheer, encourage } from '../../utils/narration';
+import { ShoppingBag, Sparkles, Volume2, VolumeX } from 'lucide-react';
 
 const RECEIPT_ROUNDS = [
   {
@@ -29,12 +30,38 @@ const RECEIPT_ROUNDS = [
   },
 ];
 
-export function ShopTillStation({ simRound = 0, onCompleteStation }) {
+export function ShopTillStation({ simRound = 0, onCompleteStation, narrate, audioEnabled }) {
   const data = RECEIPT_ROUNDS[simRound % RECEIPT_ROUNDS.length];
   const [stage, setStage] = useState('total'); // 'total' | 'change' | 'done'
   const [inputValue, setInputValue] = useState('');
   const [feedback, setFeedback] = useState('');
   const [shake, setShake] = useState(false);
+
+  const getPromptSegments = useCallback(
+    (targetStage = stage) => {
+      if (targetStage === 'total') {
+        return [
+          instruct(
+            `Find total cost: ${formatCents(data.items[0].priceCents)} plus ${formatCents(data.items[1].priceCents)}.`
+          ),
+        ];
+      }
+      return [
+        ask(
+          `Customer paid ${formatCents(data.notePaidCents)}. Subtract total ${formatCents(
+            data.totalCents
+          )} to find change!`
+        ),
+      ];
+    },
+    [data, stage]
+  );
+
+  useEffect(() => {
+    if (audioEnabled && narrate && stage === 'total') {
+      narrate(getPromptSegments('total'), audioEnabled);
+    }
+  }, [audioEnabled, narrate, simRound, stage, getPromptSegments]);
 
   const handleSubmit = () => {
     const inputCents = Math.round(parseFloat(inputValue || '0') * 100);
@@ -44,21 +71,45 @@ export function ShopTillStation({ simRound = 0, onCompleteStation }) {
         setStage('change');
         setInputValue('');
         setFeedback(`Cha-Ching! Total cost is ${formatCents(data.totalCents)}. Customer paid ${formatCents(data.notePaidCents)}. What is the change?`);
+        if (audioEnabled && narrate) {
+          narrate(
+            [
+              cheer(`Cha-ching! Total cost is ${formatCents(data.totalCents)}.`),
+              ask(`Customer paid ${formatCents(data.notePaidCents)}. What is the change?`),
+            ],
+            audioEnabled
+          );
+        }
       } else {
         setShake(true);
         setFeedback(`Not quite! Add ${formatCents(data.items[0].priceCents)} + ${formatCents(data.items[1].priceCents)}.`);
+        if (audioEnabled && narrate) {
+          narrate(
+            [encourage(`Not quite! Add ${formatCents(data.items[0].priceCents)} plus ${formatCents(data.items[1].priceCents)}.`)],
+            audioEnabled
+          );
+        }
         setTimeout(() => setShake(false), 400);
       }
     } else if (stage === 'change') {
       if (inputCents === data.changeCents) {
         setStage('done');
         setFeedback(`Perfect! Change is ${formatCents(data.changeCents)}! 🎉`);
+        if (audioEnabled && narrate) {
+          narrate([cheer(`Perfect! Change is ${formatCents(data.changeCents)}!`)], audioEnabled);
+        }
         setTimeout(() => {
           onCompleteStation && onCompleteStation();
         }, 1200);
       } else {
         setShake(true);
         setFeedback(`Check your subtraction! ${formatCents(data.notePaidCents)} − ${formatCents(data.totalCents)}.`);
+        if (audioEnabled && narrate) {
+          narrate(
+            [encourage(`Check your subtraction! ${formatCents(data.notePaidCents)} minus ${formatCents(data.totalCents)}.`)],
+            audioEnabled
+          );
+        }
         setTimeout(() => setShake(false), 400);
       }
     }
@@ -69,7 +120,7 @@ export function ShopTillStation({ simRound = 0, onCompleteStation }) {
       {/* High-Contrast Gold Challenge Headline Pill */}
       <div className="till-challenge-pill font-display">
         <Sparkles size={18} className="text-amber-400 animate-pulse flex-shrink-0" />
-        <div className="text-left">
+        <div className="text-left flex-1">
           <span className="till-step-badge font-extrabold text-amber-400 uppercase text-[10px] tracking-wider block">
             {stage === 'total' ? 'Step 1 of 2: Calculate Item Total' : 'Step 2 of 2: Calculate Change Back'}
           </span>
@@ -79,6 +130,14 @@ export function ShopTillStation({ simRound = 0, onCompleteStation }) {
               : `Customer paid ${formatCents(data.notePaidCents)}. Subtract total ${formatCents(data.totalCents)} to find CHANGE!`}
           </span>
         </div>
+        <button
+          type="button"
+          className="btn btn-secondary text-xs py-1.5 px-2.5 flex-shrink-0"
+          onClick={() => narrate && narrate(getPromptSegments(), true)}
+          title="Listen to challenge"
+        >
+          {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        </button>
       </div>
 
       {/* 3-Column Cash Register Workspace */}

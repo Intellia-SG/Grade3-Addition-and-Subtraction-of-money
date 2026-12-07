@@ -90,6 +90,8 @@ export function App() {
               dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'simulate' });
               handleSetPhase('play');
             }}
+            narrate={narrate}
+            audioEnabled={state.audioEnabled}
           />
         );
       case 'play':
@@ -115,6 +117,8 @@ export function App() {
               dispatch({ type: ACTIONS.COMPLETE_PHASE, payload: 'play' });
               handleSetPhase('reflect');
             }}
+            narrate={narrate}
+            audioEnabled={state.audioEnabled}
           />
         );
       case 'reflect':

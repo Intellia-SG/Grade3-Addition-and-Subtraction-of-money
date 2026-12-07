@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { WorldMap } from '../gamification/WorldMap';
 import { QuestionRenderer } from '../quiz/QuestionRenderer';
 import { FeedbackOverlay } from '../shared/FeedbackOverlay';
+import {
+  ask,
+  instruct,
+  encourage,
+  correctNarration,
+  hint1Narration,
+  formatSpeechText,
+} from '../../utils/narration';
 import { Gamepad2, Map, ArrowRight } from 'lucide-react';
 
 export function PlayPhase({
@@ -16,11 +24,31 @@ export function PlayPhase({
   onNextQuestion,
   onSelectWorld,
   onNextPhase,
+  narrate,
+  audioEnabled,
 }) {
   const [viewMode, setViewMode] = useState('map'); // 'map' | 'quiz'
   const [feedback, setFeedback] = useState(null); // { status, xpEarned, message }
 
   const question = questionSet[currentQuestion];
+
+  const speakCurrentQuestion = useCallback(
+    (force = false) => {
+      if (!narrate || !question?.questionText) return;
+      if (!force && !audioEnabled) return;
+      narrate([ask(formatSpeechText(question.questionText))], true);
+    },
+    [narrate, audioEnabled, question?.questionText]
+  );
+
+  useEffect(() => {
+    if (!audioEnabled || !narrate) return;
+    if (viewMode === 'map') {
+      narrate([instruct('Choose a world on the map to start your practice challenge!')], audioEnabled);
+    } else if (viewMode === 'quiz' && question?.questionText) {
+      narrate([ask(formatSpeechText(question.questionText))], audioEnabled);
+    }
+  }, [viewMode, question?.id, question?.questionText, audioEnabled, narrate]);
 
   const handleSelectWorldFromMap = (wIndex) => {
     onSelectWorld(wIndex);
@@ -43,12 +71,25 @@ export function PlayPhase({
         xpEarned: 10,
         message: 'Amazing! You counted every cent!',
       });
+      if (audioEnabled && narrate) {
+        narrate(correctNarration(), audioEnabled);
+      }
     } else {
       setFeedback({
         status: 'incorrect',
         xpEarned: 0,
         message: 'Not quite! Let\'s line up the decimals again.',
       });
+      if (audioEnabled && narrate) {
+        if (attemptCount === 0) {
+          narrate(hint1Narration(), audioEnabled);
+        } else {
+          narrate(
+            [encourage(formatSpeechText(question.hint1 || "Not quite! Let's line up the decimals again."))],
+            audioEnabled
+          );
+        }
+      }
     }
   };
 
@@ -93,6 +134,8 @@ export function PlayPhase({
               question={question}
               attemptCount={attemptCount}
               onAnswer={handleAnswer}
+              audioEnabled={audioEnabled}
+              onReplayAudio={() => speakCurrentQuestion(true)}
             />
           ) : (
             <div className="text-center p-8 text-slate-300 font-display">No question loaded.</div>

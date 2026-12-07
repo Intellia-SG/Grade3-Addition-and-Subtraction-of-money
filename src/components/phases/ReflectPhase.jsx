@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Mascot } from '../shared/Mascot';
-import { BadgePanel } from '../gamification/BadgePanel';
-import { Leaderboard } from '../gamification/Leaderboard';
 import { reflectQuestionNarration, reflectCompleteNarration } from '../../utils/narration';
 import { MessageSquare, Trophy, Share2, CheckCircle } from 'lucide-react';
 
@@ -30,63 +28,180 @@ export function ReflectPhase({
   };
 
   return (
-    <div className="glass-card max-w-4xl mx-auto my-auto">
-      <div className="topic-badge mb-2">
+    <div className="glass-card reflect-card">
+      <div className="topic-badge">
         <MessageSquare size={14} /> PHASE 5 — REFLECT & LEARNFLOW AI
       </div>
 
-      <h2 className="text-3xl font-extrabold text-amber-400 font-display mb-4">
+      <h2 className="reflect-title font-display">
         Global Explorer Journal 📓
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
-        <div className="journal-pane flex flex-col gap-4">
+      <div className="reflect-grid">
+        <div className="reflect-journal-pane">
           <Mascot
             mood="thinking"
             speech="If you had $20.00, what would you buy on your own money tour — and how much change would you get back?"
           />
 
           {!submitted ? (
-            <div className="journal-input-box">
+            <div className="reflect-input-box">
               <textarea
-                className="w-full p-4 bg-slate-950/80 border border-purple-500/40 rounded-2xl text-white focus:border-amber-400 font-sans"
+                className="reflect-textarea"
                 rows={4}
                 placeholder="Write your answer here... (e.g. I would buy a book for $12.50 and get $7.50 change!)"
                 value={journalEntry}
                 onChange={(e) => setJournalEntry(e.target.value)}
               />
-              <button className="btn btn-primary w-full mt-2" onClick={handleSubmitJournal}>
+              <button className="btn btn-primary reflect-submit-btn" onClick={handleSubmitJournal}>
                 Submit Reflection <CheckCircle size={18} />
               </button>
             </div>
           ) : (
-            <div className="p-4 bg-emerald-950/80 border border-emerald-400/50 rounded-2xl text-emerald-300 font-display font-extrabold">
+            <div className="reflect-submitted-box font-display">
               🎉 LearnFlow AI says: "Fantastic reflection! You calculated your change perfectly!"
             </div>
           )}
         </div>
 
-        <div className="rewards-pane flex flex-col gap-4">
-          <div className="p-6 bg-slate-950/80 border border-amber-400/40 text-white rounded-2xl text-center shadow-lg">
-            <Trophy size={36} color="#ffc107" className="mx-auto mb-2" />
-            <h3 className="text-2xl font-extrabold font-display">Lesson Completed!</h3>
-            <p className="text-slate-300 mt-1">Total XP Earned: <span className="text-amber-400 font-extrabold">{xp} XP</span></p>
+        <div className="reflect-rewards-pane">
+          <div className="reflect-trophy-card">
+            <Trophy size={40} color="#ffc107" className="reflect-trophy-icon" />
+            <h3 className="reflect-trophy-title font-display">Lesson Completed!</h3>
+            <p className="reflect-trophy-xp">
+              Total XP Earned: <span className="reflect-xp-value">{xp} XP</span>
+            </p>
           </div>
-
-          <Leaderboard currentUserXP={xp} />
         </div>
       </div>
 
-      <BadgePanel unlockedBadgeIds={badges} />
-
-      <div className="flex justify-center mt-6 gap-4">
-        <button className="btn btn-secondary text-sm" onClick={() => alert('Certificate exported!')}>
+      <div className="reflect-actions-row">
+        <button className="btn btn-secondary reflect-share-btn" onClick={() => alert('Certificate exported!')}>
           Share Certificate <Share2 size={16} />
         </button>
-        <button className="btn btn-primary text-base" onClick={onFinishLesson}>
+        <button className="btn btn-primary reflect-finish-btn" onClick={onFinishLesson}>
           Return to Course Dashboard 🎓
         </button>
       </div>
+
+      <style>{`
+        .reflect-card {
+          width: 100%;
+          max-width: 920px;
+          margin: auto;
+        }
+        .reflect-title {
+          font-size: 1.875rem;
+          font-weight: 800;
+          color: #ffc107;
+          margin: 8px 0 16px;
+        }
+        .reflect-grid {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr;
+          gap: 20px;
+          align-items: start;
+          margin: 16px 0;
+        }
+        @media (max-width: 768px) {
+          .reflect-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        .reflect-journal-pane {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .reflect-input-box {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .reflect-textarea {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 14px 16px;
+          background: rgba(8, 10, 36, 0.92);
+          border: 1.5px solid rgba(168, 85, 247, 0.45);
+          border-radius: 16px;
+          color: #ffffff;
+          font-family: inherit;
+          font-size: 0.95rem;
+          line-height: 1.5;
+          resize: vertical;
+          outline: none;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .reflect-textarea::placeholder {
+          color: #94a3b8;
+        }
+        .reflect-textarea:focus {
+          border-color: #ffc107;
+          box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+        }
+        .reflect-submit-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .reflect-submitted-box {
+          padding: 16px;
+          background: rgba(6, 78, 59, 0.85);
+          border: 1.5px solid rgba(52, 211, 153, 0.55);
+          border-radius: 16px;
+          color: #6ee7b7;
+          font-weight: 800;
+          line-height: 1.5;
+        }
+        .reflect-rewards-pane {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+        .reflect-trophy-card {
+          padding: 28px 20px;
+          background: rgba(8, 10, 36, 0.9);
+          border: 1.5px solid rgba(255, 193, 7, 0.45);
+          border-radius: 20px;
+          text-align: center;
+          color: #ffffff;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+        }
+        .reflect-trophy-icon {
+          margin-bottom: 4px;
+        }
+        .reflect-trophy-title {
+          font-size: 1.5rem;
+          font-weight: 800;
+          margin: 0;
+        }
+        .reflect-trophy-xp {
+          color: #cbd5e1;
+          margin: 0;
+          font-size: 1rem;
+        }
+        .reflect-xp-value {
+          color: #ffc107;
+          font-weight: 800;
+        }
+        .reflect-actions-row {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 14px;
+          margin-top: 24px;
+        }
+        .reflect-share-btn {
+          font-size: 0.9rem;
+        }
+        .reflect-finish-btn {
+          font-size: 1rem;
+        }
+      `}</style>
     </div>
   );
 }

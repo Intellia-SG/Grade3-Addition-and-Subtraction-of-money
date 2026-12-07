@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { PiggyBank } from '../shared/PiggyBank';
 import { CoinNoteTray } from '../shared/CoinNoteTray';
 import { formatCents } from '../../utils/money';
-import { Check, Sparkles } from 'lucide-react';
+import { instruct, ask, cheer, encourage } from '../../utils/narration';
+import { Check, Sparkles, Volume2, VolumeX } from 'lucide-react';
 
 const ROUNDS = [
   { targetCents: 250, secondTargetCents: 125, label: 'Build $2.50 then add $1.25' },
@@ -10,7 +11,7 @@ const ROUNDS = [
   { targetCents: 890, secondTargetCents: -500, label: 'Build $8.90 then remove $5.00' },
 ];
 
-export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
+export function PiggyBankStation({ simRound = 0, onCompleteStation, narrate, audioEnabled }) {
   const roundData = ROUNDS[simRound % ROUNDS.length];
   const [runningTotalCents, setRunningTotalCents] = useState(0);
   const [stage, setStage] = useState('build'); // 'build' | 'addMore' | 'done'
@@ -22,6 +23,28 @@ export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
     stage === 'build'
       ? roundData.targetCents
       : roundData.targetCents + roundData.secondTargetCents;
+
+  const getPromptSegments = useCallback(
+    (targetStage = stage) => {
+      if (targetStage === 'build') {
+        return [instruct(`Fill purse with exactly ${formatCents(roundData.targetCents)}!`)];
+      }
+      return [
+        ask(
+          `Now add ${formatCents(Math.abs(roundData.secondTargetCents))} more to reach ${formatCents(
+            roundData.targetCents + roundData.secondTargetCents
+          )}!`
+        ),
+      ];
+    },
+    [roundData.targetCents, roundData.secondTargetCents, stage]
+  );
+
+  useEffect(() => {
+    if (audioEnabled && narrate && stage === 'build') {
+      narrate(getPromptSegments('build'), audioEnabled);
+    }
+  }, [audioEnabled, narrate, simRound, stage, getPromptSegments]);
 
   const handleSelectCoinNote = (item) => {
     setRunningTotalCents((prev) => Math.max(0, prev + item.valueCents));
@@ -38,9 +61,25 @@ export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
       if (stage === 'build') {
         setStage('addMore');
         setFeedbackMsg(`Stage 1 Complete! 🎉 Now add ${formatCents(Math.abs(roundData.secondTargetCents))} more!`);
+        if (audioEnabled && narrate) {
+          narrate(
+            [
+              cheer('Stage 1 complete!'),
+              ask(
+                `Now add ${formatCents(Math.abs(roundData.secondTargetCents))} more to reach ${formatCents(
+                  roundData.targetCents + roundData.secondTargetCents
+                )}!`
+              ),
+            ],
+            audioEnabled
+          );
+        }
       } else {
         setStage('done');
         setFeedbackMsg(`Awesome! Target ${formatCents(currentGoal)} reached! 🪙✨`);
+        if (audioEnabled && narrate) {
+          narrate([cheer(`Awesome! Target ${formatCents(currentGoal)} reached!`)], audioEnabled);
+        }
         setTimeout(() => {
           onCompleteStation && onCompleteStation();
         }, 1200);
@@ -48,6 +87,12 @@ export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
     } else {
       setShake(true);
       setFeedbackMsg(`Try again! Target is ${formatCents(currentGoal)}. You have ${formatCents(runningTotalCents)}.`);
+      if (audioEnabled && narrate) {
+        narrate(
+          [encourage(`Try again! Target is ${formatCents(currentGoal)}. You have ${formatCents(runningTotalCents)}.`)],
+          audioEnabled
+        );
+      }
       setTimeout(() => setShake(false), 400);
     }
   };
@@ -57,7 +102,7 @@ export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
       {/* High-Contrast Gold Challenge Headline Pill */}
       <div className="piggy-challenge-pill font-display">
         <Sparkles size={18} className="text-amber-400 animate-pulse flex-shrink-0" />
-        <div className="text-left">
+        <div className="text-left flex-1">
           <span className="piggy-step-badge font-extrabold text-amber-400 uppercase text-[10px] tracking-wider block">
             {stage === 'build' ? 'Stage 1 Challenge' : 'Stage 2 Challenge'}
           </span>
@@ -67,6 +112,14 @@ export function PiggyBankStation({ simRound = 0, onCompleteStation }) {
               : `Now add ${formatCents(Math.abs(roundData.secondTargetCents))} more to reach ${formatCents(currentGoal)}!`}
           </span>
         </div>
+        <button
+          type="button"
+          className="btn btn-secondary text-xs py-1.5 px-2.5 flex-shrink-0"
+          onClick={() => narrate && narrate(getPromptSegments(), true)}
+          title="Listen to challenge"
+        >
+          {audioEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        </button>
       </div>
 
       {/* 3-Column Workspace */}

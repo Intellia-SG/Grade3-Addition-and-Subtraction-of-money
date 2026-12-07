@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { MoneyColumnDiagram } from '../shared/MoneyColumnDiagram';
 import { HintOverlay } from './HintOverlay';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Volume2, VolumeX } from 'lucide-react';
 
 export function QuestionRenderer({
   question,
   attemptCount = 0,
   onAnswer,
+  audioEnabled = true,
+  onReplayAudio,
 }) {
   const [selectedOption, setSelectedOption] = useState(null);
 
@@ -41,9 +43,19 @@ export function QuestionRenderer({
       {/* Prominent Hero Question Box */}
       <div className="practice-hero-q-box my-5">
         <Sparkles size={26} className="text-amber-400 animate-pulse flex-shrink-0" />
-        <h3 className="practice-hero-q-text font-display">
+        <h3 className="practice-hero-q-text font-display flex-1">
           {question.questionText}
         </h3>
+        {onReplayAudio && (
+          <button
+            type="button"
+            className="btn btn-secondary text-xs py-2 px-3 flex-shrink-0"
+            onClick={onReplayAudio}
+            title="Listen to question"
+          >
+            {audioEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
+        )}
       </div>
 
       {/* Column Diagram Visual Scaffold */}

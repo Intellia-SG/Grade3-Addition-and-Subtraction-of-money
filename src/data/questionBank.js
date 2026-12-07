@@ -253,7 +253,7 @@ function createQuestionBank() {
       itemNames: ['tourist hat', 'guidebook'],
       questionText: `${name9} has ${formatCents(budget9)}. ${name9} buys a tourist hat for ${formatCents(item9A)} and a guidebook for ${formatCents(item9B)}. How much money is left over?`,
       visual: 'columnDiagram',
-      hint1: 'First add the prices of the two items: ${formatCents(item9A)} + ${formatCents(item9B)}.',
+      hint1: `First add the prices of the two items: ${formatCents(item9A)} + ${formatCents(item9B)}.`,
       hint2: `Total items = ${formatCents(item9A + item9B)}. Now subtract from budget ${formatCents(budget9)}.`,
       explanation: `Spent: ${formatCents(item9A + item9B)}. Money left: ${formatCents(budget9)} − ${formatCents(item9A + item9B)} = ${formatCents(left9)}.`,
       options: generateMoneyDistractors(left9),
